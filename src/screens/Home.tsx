@@ -1,0 +1,37 @@
+import { Dropzone } from '../components/Dropzone'
+import { ModeCard } from '../components/ModeCard'
+import { Topbar } from '../components/Topbar'
+import { MODES, type Mode } from '../modes/modes'
+import s from './Screen.module.css'
+
+type Props = { mode: Mode; onMode: (m: Mode) => void; onFiles: (f: File[]) => void }
+
+export function Home({ mode, onMode, onFiles }: Props) {
+  return (
+    <div className={s.screen}>
+      <Topbar />
+      <main className={s.home}>
+        <div className={s.hero}>
+          <span className="cap">Dossier local → défilement</span>
+          <h1>Montre l’image.<br />Pas tout de suite.</h1>
+        </div>
+        <section className={s.step}>
+          <span className="cap">01 — Mode</span>
+          <div className={s.modes}>
+            {MODES.map((m, i) => (
+              <ModeCard key={m.id} index={i + 1} kanji={m.kanji} title={m.title} text={m.text} selected={m.id === mode} onSelect={() => onMode(m.id)} />
+            ))}
+          </div>
+        </section>
+        <section className={s.step}>
+          <span className="cap">02 — Dossier</span>
+          <Dropzone onFiles={onFiles} />
+        </section>
+        <footer className={`cap ${s.foot}`}>
+          <span>PNG · JPG · WEBP · GIF · AVIF · SVG · BMP</span>
+          <a href="./storybook/">Composants</a>
+        </footer>
+      </main>
+    </div>
+  )
+}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Button } from '../components/Button'
 import { Counter } from '../components/Counter'
 import { HelpButton } from '../components/HelpButton'
@@ -21,6 +21,7 @@ import { ZoomView } from '../modes/ZoomView'
 import s from './Screen.module.css'
 
 type Props = {
+  title: ReactNode
   items: Item[]
   mode: Mode
   zones: Record<string, Zone[]>
@@ -37,7 +38,7 @@ type Props = {
   onBack: () => void
 }
 
-export function Viewer({ items, mode, zones, fill, at: i, onAt, amount, onAmount: setAmount, reveal, onReveal: setReveal, tiles, onTile, onEdit, onBack }: Props) {
+export function Viewer({ title, items, mode, zones, fill, at: i, onAt, amount, onAmount: setAmount, reveal, onReveal: setReveal, tiles, onTile, onEdit, onBack }: Props) {
   const [help, setHelp] = useState(false)
   const it = items[i]
   const img = useImage(it.url)
@@ -79,6 +80,7 @@ export function Viewer({ items, mode, zones, fill, at: i, onAt, amount, onAmount
   return (
     <div className={s.screen}>
       <Topbar
+        title={title}
         center={<Counter current={i + 1} total={items.length} />}
         right={<><HelpButton label={`Comment marche le mode ${meta.title}`} onClick={() => setHelp(true)} /><span className="cap">{meta.title}</span><Button size="sm" variant="ghost" onClick={onEdit}>{mode === 'mask' ? 'Zones' : 'Sélection'}</Button><Button size="sm" variant="ghost" onClick={onBack}>Accueil</Button></>}
       />

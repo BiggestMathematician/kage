@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Button } from '../components/Button'
 import { Counter } from '../components/Counter'
 import { HelpButton } from '../components/HelpButton'
@@ -18,6 +18,7 @@ import { ModeGuide } from '../modes/ModeGuide'
 import s from './Screen.module.css'
 
 type Props = {
+  title: ReactNode
   items: Item[]
   zones: Record<string, Zone[]>
   fill: Fill
@@ -33,7 +34,7 @@ type Props = {
 
 export const COLORS = ['#151517', '#ece9e1', '#c8392b', '#3e5a6b']
 
-export function Prep({ items, zones, fill, at: i, onAt, tool, onTool: setTool, onZones, onFill, onBack, onStart }: Props) {
+export function Prep({ title, items, zones, fill, at: i, onAt, tool, onTool: setTool, onZones, onFill, onBack, onStart }: Props) {
   const [help, setHelp] = useState(false)
   const it = items[i]
   const img = useImage(it?.url)
@@ -55,6 +56,7 @@ export function Prep({ items, zones, fill, at: i, onAt, tool, onTool: setTool, o
   return (
     <div className={s.screen}>
       <Topbar
+        title={title}
         center={<Counter current={i + 1} total={items.length} />}
         right={<>
           <HelpButton label="Comment détourer" onClick={() => setHelp(true)} />

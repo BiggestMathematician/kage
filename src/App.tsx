@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { InlineName } from './components/InlineName'
 import type { Fill, Zone } from './lib/mask'
-import { saveSession, sessionName, type Opened, type Phase } from './lib/sessions'
+import { renameSession, saveSession, sessionName, type Opened, type Phase } from './lib/sessions'
 import type { Tool } from './modes/MaskEditor'
 import { MODES, type Mode } from './modes/modes'
 import { Prep } from './screens/Prep'
@@ -44,6 +45,14 @@ export function App({ session: saved, folder, items }: Opened) {
     return () => void (document.title = 'Kage')
   }, [name, mode])
 
+  const title = (
+    <InlineName
+      value={name}
+      placeholder={folder.name || 'Dossier sans nom'}
+      onChange={(v) => { renameSession(saved.id, v); setName(v.trim()) }}
+    />
+  )
+
   const toggle = (ids: string[], on: boolean) =>
     setOff((prev) => {
       const next = new Set(prev)
@@ -54,6 +63,7 @@ export function App({ session: saved, folder, items }: Opened) {
   if (phase === 'select' || !chosen.length)
     return (
       <Select
+        title={title}
         items={items}
         off={off}
         broken={broken}
@@ -72,6 +82,7 @@ export function App({ session: saved, folder, items }: Opened) {
   if (phase === 'prep')
     return (
       <Prep
+        title={title}
         items={chosen}
         zones={zones}
         fill={fill}
@@ -87,7 +98,7 @@ export function App({ session: saved, folder, items }: Opened) {
     )
   return (
     <Viewer
-      items={chosen} mode={mode} zones={zones} fill={fill} at={pos} onAt={setAt}
+      title={title} items={chosen} mode={mode} zones={zones} fill={fill} at={pos} onAt={setAt}
       amount={amount} onAmount={setAmount} reveal={reveal} onReveal={setReveal}
       tiles={tiles} onTile={(id, n) => setTiles((all) => ({ ...all, [id]: n }))}
       onEdit={() => setPhase(mode === 'mask' ? 'prep' : 'select')} onBack={home}

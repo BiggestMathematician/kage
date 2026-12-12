@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Button } from '../components/Button'
 import { Segmented } from '../components/Segmented'
 import { Thumb } from '../components/Thumb'
@@ -7,6 +8,7 @@ import { MODES, type Mode } from '../modes/modes'
 import s from './Screen.module.css'
 
 type Props = {
+  title: ReactNode
   items: Item[]
   off: Set<string>
   broken: Set<string>
@@ -20,12 +22,13 @@ type Props = {
 
 const fmt = new Intl.DateTimeFormat('fr', { dateStyle: 'medium', timeStyle: 'short' })
 
-export function Select({ items, off, broken, mode, onMode, onToggle, onBroken, onBack, onNext }: Props) {
+export function Select({ title, items, off, broken, mode, onMode, onToggle, onBroken, onBack, onNext }: Props) {
   const n = items.length - off.size
   const ids = items.map((i) => i.id)
   return (
     <div className={s.screen}>
       <Topbar
+        title={title}
         center={<span className="cap">{n} sur {items.length} gardées</span>}
         right={<Button variant="solid" disabled={!n} onClick={onNext}>{mode === 'mask' ? 'Détourer' : 'Lancer'}</Button>}
       />

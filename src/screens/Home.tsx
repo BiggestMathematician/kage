@@ -42,6 +42,7 @@ export function Home({ mode, onMode, onFiles, session, onResume, onClose }: Prop
               <ModeCard key={m.id} index={i + 1} kanji={m.kanji} title={m.title} text={m.text} selected={m.id === mode} onSelect={() => onMode(m.id)} onHelp={() => setHelp(m.id)} />
             ))}
           </div>
+          <p className={s.soon}>D’autres modes arrivent bientôt.</p>
         </section>
         <section className={s.step}>
           <span className="cap">2 — Ouvre un dossier</span>

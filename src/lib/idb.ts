@@ -1,12 +1,20 @@
+type Store = 'files' | 'meta'
+
 let db: Promise<IDBDatabase> | undefined
 
 const open = () =>
   (db ??= new Promise((res, rej) => {
-    const r = indexedDB.open('kage', 1)
-    r.onupgradeneeded = () => r.result.createObjectStore('files')
+    const r = indexedDB.open('kage', 2)
+    r.onupgradeneeded = () => {
+      for (const s of ['files', 'meta']) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s)
+    }
     r.onsuccess = () => res(r.result)
     r.onerror = () => rej(r.error)
   }))
+
+// strict : la transaction n'est confirmée qu'une fois écrite sur le disque
+const tx = async (store: Store, mode: IDBTransactionMode = 'readonly') =>
+  (await open()).transaction(store, mode, { durability: 'strict' })
 
 const done = (t: IDBTransaction) =>
   new Promise<void>((res, rej) => {
@@ -15,7 +23,7 @@ const done = (t: IDBTransaction) =>
   })
 
 export async function putFiles(files: [string, Blob][]) {
-  const t = (await open()).transaction('files', 'readwrite')
+  const t = await tx('files', 'readwrite')
   const s = t.objectStore('files')
   s.clear()
   files.forEach(([k, b]) => s.put(b, k))
@@ -23,15 +31,27 @@ export async function putFiles(files: [string, Blob][]) {
 }
 
 export async function getFiles(keys: string[]) {
-  const t = (await open()).transaction('files')
-  const s = t.objectStore('files')
+  const s = (await tx('files')).objectStore('files')
   const reqs = keys.map((k) => s.get(k))
-  await done(t)
+  await done(s.transaction)
   return reqs.map((r) => r.result as Blob | undefined)
 }
 
-export async function clearFiles() {
-  const t = (await open()).transaction('files', 'readwrite')
+export async function getMeta<T>(key: string) {
+  const r = (await tx('meta')).objectStore('meta').get(key)
+  await done(r.transaction!)
+  return r.result as T | undefined
+}
+
+export async function putMeta(key: string, value: unknown) {
+  const t = await tx('meta', 'readwrite')
+  t.objectStore('meta').put(value, key)
+  return done(t)
+}
+
+export async function clearAll() {
+  const t = (await open()).transaction(['files', 'meta'], 'readwrite', { durability: 'strict' })
   t.objectStore('files').clear()
+  t.objectStore('meta').clear()
   return done(t)
 }

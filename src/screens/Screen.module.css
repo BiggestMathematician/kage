@@ -4,8 +4,6 @@
 .hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
 .step { display: grid; gap: 16px; }
 .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.foot { display: flex; justify-content: space-between; color: var(--ink-3); }
-.foot a { color: inherit; }
 .tools { display: flex; align-items: center; gap: 8px; padding: 12px 24px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .grow { flex: 1; }
 .grid { flex: 1; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; padding: 24px; align-content: start; }

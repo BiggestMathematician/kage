@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Dropzone } from '../components/Dropzone'
+import { Footer } from '../components/Footer'
 import { ModeCard } from '../components/ModeCard'
 import { SessionCard } from '../components/SessionCard'
 import { Topbar } from '../components/Topbar'
+import { AUTHOR, CONTRIBUTORS, REPO } from '../contributors'
 import { ModeGuide } from '../modes/ModeGuide'
 import { MODES, type Mode } from '../modes/modes'
 import s from './Screen.module.css'
@@ -39,10 +41,11 @@ export function Home({ mode, onMode, onFiles, session, onResume, onClose }: Prop
           <span className="cap">02 — Dossier</span>
           <Dropzone onFiles={onFiles} />
         </section>
-        <footer className={`cap ${s.foot}`}>
-          <span>PNG · JPG · WEBP · GIF · AVIF · SVG · BMP</span>
-          <a href="./storybook/">Composants</a>
-        </footer>
+        <Footer
+          author={AUTHOR}
+          contributors={CONTRIBUTORS}
+          links={[{ label: 'Code source', href: REPO }, { label: 'Composants', href: './storybook/' }]}
+        />
       </main>
       <ModeGuide mode={help} onClose={() => setHelp(null)} />
     </div>

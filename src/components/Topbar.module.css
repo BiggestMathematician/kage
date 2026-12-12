@@ -7,7 +7,8 @@
   padding: 0 24px;
   border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: center; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.title { min-width: 0; margin-left: 6px; padding-left: 16px; border-left: 1px solid var(--line); font-size: 14px; font-weight: 500; }
 .mark { font-size: 20px; }
 .name { font: 600 13px/1 var(--mono); letter-spacing: 0.3em; }
 .right { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }

@@ -142,7 +142,11 @@ export function App({ saved: restored }: Props) {
         onToggle={toggle}
         onBroken={(id) => { setBroken((b) => new Set(b).add(id)); toggle([id], false) }}
         onBack={() => go('home')}
-        onNext={() => go(mode === 'mask' ? 'prep' : 'view')}
+        onNext={() => {
+          setAmount(200)
+          setReveal(false)
+          go(mode === 'mask' ? 'prep' : 'view')
+        }}
       />
     )
   if (phase === 'prep')

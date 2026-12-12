@@ -13,6 +13,7 @@ export type Session = {
   off: string[]
   broken: string[]
   zones: Record<string, Zone[]>
+  tiles?: Record<string, number>
   fill: Fill
   screen: Phase
   phase: Exclude<Phase, 'home'>

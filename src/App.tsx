@@ -28,6 +28,7 @@ export function App({ saved: restored }: Props) {
   const [off, setOff] = useState(new Set(saved?.off))
   const [broken, setBroken] = useState(new Set(saved?.broken))
   const [zones, setZones] = useState<Record<string, Zone[]>>(saved?.zones ?? {})
+  const [tiles, setTiles] = useState<Record<string, number>>(saved?.tiles ?? {})
   const [fill, setFill] = useState<Fill>(saved?.fill ?? INK)
   const [at, setAt] = useState(saved?.at ?? 0)
   const [amount, setAmount] = useState(saved?.amount ?? 200)
@@ -41,9 +42,9 @@ export function App({ saved: restored }: Props) {
     if (!items.length) return
     saveSession({
       folder, items: items.map(({ url: _, ...m }) => m), mode, off: [...off], broken: [...broken],
-      zones, fill, screen: phase, phase: last, at, amount, reveal, tool,
+      zones, tiles, fill, screen: phase, phase: last, at, amount, reveal, tool,
     })
-  }, [folder, items, mode, off, broken, zones, fill, phase, last, at, amount, reveal, tool])
+  }, [folder, items, mode, off, broken, zones, tiles, fill, phase, last, at, amount, reveal, tool])
 
   const go = (p: Phase) => {
     setPhase(p)
@@ -57,6 +58,7 @@ export function App({ saved: restored }: Props) {
     setOff(new Set())
     setBroken(new Set())
     setZones({})
+    setTiles({})
     setAt(0)
     setAmount(200)
     setReveal(false)
@@ -163,6 +165,7 @@ export function App({ saved: restored }: Props) {
     <Viewer
       items={chosen} mode={mode} zones={zones} fill={fill} at={pos} onAt={setAt}
       amount={amount} onAmount={setAmount} reveal={reveal} onReveal={setReveal}
+      tiles={tiles} onTile={(id, n) => setTiles((all) => ({ ...all, [id]: n }))}
       onEdit={() => go(mode === 'mask' ? 'prep' : 'select')} onBack={() => go('home')}
     />
   )

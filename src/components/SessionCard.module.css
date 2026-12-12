@@ -1,0 +1,13 @@
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 20px;
+  border: 1px solid var(--ink);
+}
+.info { display: grid; gap: 6px; }
+.folder { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.actions { display: flex; gap: 8px; }

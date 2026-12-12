@@ -16,7 +16,7 @@ Avant d'écrire du CSS ou un composant, regarde ce qui existe :
 - Papier (`--paper`), encre (`--ink`), un seul accent vermillon (`--accent`) utilisé avec parcimonie.
 - Pas de néon, de lueur, de dégradé décoratif, d'ombre portée ni de coins arrondis.
 - Étiquettes en `.cap` (mono, capitales, espacées). Chiffres en `--mono`, interface en `--ui`.
-- Un kanji par mode (`--jp`, police réduite aux seuls glyphes utilisés : en ajouter un demande de régénérer `src/styles/kanji.css`).
+- Un kanji par mode (`--jp`, police réduite aux seuls glyphes utilisés, voir `scripts/kanji.py`).
 - Icônes : `lucide-react`, `strokeWidth={1.5}`, taille 16 à 18.
 
 ## 2. Le code
@@ -39,7 +39,7 @@ Avant d'écrire du CSS ou un composant, regarde ce qui existe :
 2. Écris son rendu dans `src/modes/` et sa story dans `Modes.stories.tsx`.
 3. Ajoute son mode d'emploi dans `GUIDES` (`src/modes/guides.ts`).
 4. Branche-le dans `Viewer.tsx`. Tout réglage qui doit survivre à un rechargement passe par la session (`src/lib/session.ts`).
-5. Si son kanji est nouveau, régénère `src/styles/kanji.css`.
+5. Si son kanji est nouveau, régénère la police : `npm i --no-save @fontsource/zen-kaku-gothic-new && python3 scripts/kanji.py 影霞墨拡<nouveau>`.
 
 ## 4. Les commits
 

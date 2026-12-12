@@ -11,6 +11,7 @@ export function ZoomView({ img, amount, tile }: Props) {
   return (
     <Fit w={r.w} h={r.h}>
       {({ width, height }) => {
+        if (!width) return null
         const k = width / r.w
         return (
           <div className={`${s.clip} ${s.zoom}`} style={{ width, height }}>

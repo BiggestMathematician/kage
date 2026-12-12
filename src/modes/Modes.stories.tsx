@@ -28,7 +28,12 @@ function Demo({ kind }: { kind: 'blur' | 'mask' | 'caricature' }) {
   )
 }
 
-const meta: Meta<typeof Demo> = { title: 'Modes/Rendu', component: Demo, parameters: { layout: 'fullscreen' } }
+const meta: Meta<typeof Demo> = {
+  title: 'Modes/Rendu',
+  component: Demo,
+  parameters: { layout: 'fullscreen' },
+  argTypes: { kind: { control: 'inline-radio', options: ['blur', 'mask', 'caricature'] } },
+}
 export default meta
 type Story = StoryObj<typeof Demo>
 

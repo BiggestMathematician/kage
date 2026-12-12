@@ -1,8 +1,9 @@
-export const TILES = 20
+// À terme : nombre de morceaux choisi au début de chaque session, plus une constante
+export const TILES = 40
 
-// Grille 5 × 4 dans le sens de l'image (4 × 5 si elle est en hauteur)
+// Grille 8 × 5 dans le sens de l'image (5 × 8 si elle est en hauteur)
 export function grid(w: number, h: number) {
-  return w >= h ? { cols: 5, rows: 4 } : { cols: 4, rows: 5 }
+  return w >= h ? { cols: 8, rows: 5 } : { cols: 5, rows: 8 }
 }
 
 // Cadrage à t = 1 sur le morceau, t = 0 sur l'image entière ; recul géométrique, morceau toujours dans le cadre

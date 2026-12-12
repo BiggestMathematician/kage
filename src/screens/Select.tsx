@@ -30,7 +30,7 @@ export function Select({ items, off, broken, mode, onMode, onToggle, onBroken, o
         right={<Button variant="solid" disabled={!n} onClick={onNext}>{mode === 'mask' ? 'Détourer' : 'Lancer'}</Button>}
       />
       <div className={s.tools}>
-        <Button size="sm" variant="ghost" onClick={onBack}>← Dossier</Button>
+        <Button size="sm" variant="ghost" onClick={onBack}>← Accueil</Button>
         <span className={s.grow} />
         <Segmented label="Mode" value={mode} onChange={onMode} options={MODES.map((m) => ({ value: m.id, label: m.title }))} />
         <Button size="sm" onClick={() => onToggle(ids.filter((id) => !broken.has(id)), true)}>Tout</Button>

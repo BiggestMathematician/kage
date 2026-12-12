@@ -1,12 +1,20 @@
 import { Dropzone } from '../components/Dropzone'
 import { ModeCard } from '../components/ModeCard'
+import { SessionCard } from '../components/SessionCard'
 import { Topbar } from '../components/Topbar'
 import { MODES, type Mode } from '../modes/modes'
 import s from './Screen.module.css'
 
-type Props = { mode: Mode; onMode: (m: Mode) => void; onFiles: (f: File[]) => void }
+type Props = {
+  mode: Mode
+  onMode: (m: Mode) => void
+  onFiles: (f: File[], name: string) => void
+  session?: { folder: string; meta: string }
+  onResume: () => void
+  onClose: () => void
+}
 
-export function Home({ mode, onMode, onFiles }: Props) {
+export function Home({ mode, onMode, onFiles, session, onResume, onClose }: Props) {
   return (
     <div className={s.screen}>
       <Topbar />
@@ -15,6 +23,7 @@ export function Home({ mode, onMode, onFiles }: Props) {
           <span className="cap">Dossier local → défilement</span>
           <h1>Montre l’image.<br />Pas tout de suite.</h1>
         </div>
+        {session && <SessionCard folder={session.folder} meta={session.meta} onResume={onResume} onClose={onClose} />}
         <section className={s.step}>
           <span className="cap">01 — Mode</span>
           <div className={s.modes}>

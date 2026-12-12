@@ -8,6 +8,7 @@ import { Stage } from '../components/Stage'
 import { Topbar } from '../components/Topbar'
 import type { Item } from '../lib/files'
 import { loadImage, useImage } from '../lib/image'
+import { busy } from '../lib/keys'
 import type { Fill, Zone } from '../lib/mask'
 import { BlurView } from '../modes/BlurView'
 import { CaricatureView } from '../modes/CaricatureView'
@@ -15,10 +16,9 @@ import { MaskView } from '../modes/MaskView'
 import { MODES, type Mode } from '../modes/modes'
 import s from './Screen.module.css'
 
-type Props = { items: Item[]; mode: Mode; zones: Record<string, Zone[]>; fill: Fill; onBack: () => void }
+type Props = { items: Item[]; mode: Mode; zones: Record<string, Zone[]>; fill: Fill; at: number; onAt: (i: number) => void; onEdit: () => void; onBack: () => void }
 
-export function Viewer({ items, mode, zones, fill, onBack }: Props) {
-  const [i, setI] = useState(0)
+export function Viewer({ items, mode, zones, fill, at: i, onAt, onEdit, onBack }: Props) {
   const [amount, setAmount] = useState(200)
   const [reveal, setReveal] = useState(false)
   const it = items[i]
@@ -28,7 +28,7 @@ export function Viewer({ items, mode, zones, fill, onBack }: Props) {
   const go = (d: number) => {
     const n = Math.max(0, Math.min(items.length - 1, i + d))
     if (n === i) return
-    setI(n)
+    onAt(n)
     setAmount(200)
     setReveal(false)
   }
@@ -39,7 +39,7 @@ export function Viewer({ items, mode, zones, fill, onBack }: Props) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement) return
+      if (busy(e)) return
       if (e.key === 'ArrowLeft') go(-1)
       if (e.key === 'ArrowRight') go(1)
       if (e.key === 'ArrowDown') setAmount((v) => Math.max(0, v - 25))
@@ -55,7 +55,7 @@ export function Viewer({ items, mode, zones, fill, onBack }: Props) {
     <div className={s.screen}>
       <Topbar
         center={<Counter current={i + 1} total={items.length} />}
-        right={<><span className="cap">{meta.title}</span><Button size="sm" variant="ghost" onClick={onBack}>Quitter</Button></>}
+        right={<><span className="cap">{meta.title}</span><Button size="sm" variant="ghost" onClick={onEdit}>{mode === 'mask' ? 'Zones' : 'Sélection'}</Button><Button size="sm" variant="ghost" onClick={onBack}>Accueil</Button></>}
       />
       <div className={s.view}>
         <IconButton dir="prev" disabled={i === 0} onClick={() => go(-1)} />

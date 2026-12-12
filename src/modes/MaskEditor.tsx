@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef, useState, type PointerEvent } from 'react'
 import { Fit } from '../components/Fit'
 import { canvasSize } from '../lib/image'
+import { busy } from '../lib/keys'
 import { outline, paintMask, type Fill, type Point, type Zone } from '../lib/mask'
 
 export type Tool = 'lasso' | 'poly'
@@ -31,6 +32,7 @@ export function MaskEditor({ img, zones, fill, tool, onAdd }: Props) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (busy(e)) return
       if (e.key === 'Escape') setDraft([])
       if (e.key === 'Enter') commit()
       if (e.key === 'Backspace') setDraft(draft.current.slice(0, -1))

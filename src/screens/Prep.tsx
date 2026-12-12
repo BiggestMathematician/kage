@@ -10,6 +10,7 @@ import { Thumb } from '../components/Thumb'
 import { Topbar } from '../components/Topbar'
 import type { Item } from '../lib/files'
 import { useImage } from '../lib/image'
+import { busy } from '../lib/keys'
 import type { Fill, Zone } from '../lib/mask'
 import { MaskEditor, type Tool } from '../modes/MaskEditor'
 import s from './Screen.module.css'
@@ -18,6 +19,8 @@ type Props = {
   items: Item[]
   zones: Record<string, Zone[]>
   fill: Fill
+  at: number
+  onAt: (i: number) => void
   onZones: (id: string, z: Zone[]) => void
   onFill: (f: Fill) => void
   onBack: () => void
@@ -26,17 +29,17 @@ type Props = {
 
 export const COLORS = ['#151517', '#ece9e1', '#c8392b', '#3e5a6b']
 
-export function Prep({ items, zones, fill, onZones, onFill, onBack, onStart }: Props) {
-  const [i, setI] = useState(0)
+export function Prep({ items, zones, fill, at: i, onAt, onZones, onFill, onBack, onStart }: Props) {
   const [tool, setTool] = useState<Tool>('lasso')
   const it = items[i]
   const img = useImage(it?.url)
   const current = zones[it?.id] ?? []
   const ready = items.filter((x) => zones[x.id]?.length).length
-  const go = (d: number) => setI((v) => Math.max(0, Math.min(items.length - 1, v + d)))
+  const go = (d: number) => onAt(Math.max(0, Math.min(items.length - 1, i + d)))
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (busy(e)) return
       if (e.key === 'ArrowLeft') go(-1)
       if (e.key === 'ArrowRight') go(1)
       if (e.key === 'z' && (e.metaKey || e.ctrlKey)) onZones(it.id, current.slice(0, -1))
@@ -89,7 +92,7 @@ export function Prep({ items, zones, fill, onZones, onFill, onBack, onStart }: P
       </div>
       <div className={s.strip}>
         {items.map((x, k) => (
-          <Thumb key={x.id} src={x.url} index={k + 1} active={k === i} status={zones[x.id]?.length ? 'ready' : 'todo'} onClick={() => setI(k)} />
+          <Thumb key={x.id} src={x.url} index={k + 1} active={k === i} status={zones[x.id]?.length ? 'ready' : 'todo'} onClick={() => onAt(k)} />
         ))}
       </div>
     </div>

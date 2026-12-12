@@ -8,10 +8,12 @@ export const isImage = (f: File) => !f.name.startsWith('.') && (f.type.startsWit
 export const sortImages = (files: File[]) =>
   files.filter(isImage).sort((a, b) => a.lastModified - b.lastModified || collator.compare(a.name, b.name))
 
-export const toItem = (f: File): Item => {
+export const toMeta = (f: File): Omit<Item, 'url'> => {
   const name = f.webkitRelativePath || f.name
-  return { id: `${name}|${f.size}|${f.lastModified}`, name, url: URL.createObjectURL(f), date: f.lastModified }
+  return { id: `${name}|${f.size}|${f.lastModified}`, name, date: f.lastModified }
 }
+
+export const toItem = (f: File): Item => ({ ...toMeta(f), url: URL.createObjectURL(f) })
 
 async function walk(entry: FileSystemEntry): Promise<File[]> {
   if (entry.isFile) return [await new Promise<File>((res, rej) => (entry as FileSystemFileEntry).file(res, rej))]

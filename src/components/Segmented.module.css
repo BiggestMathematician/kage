@@ -1,0 +1,14 @@
+.root { display: inline-flex; border: 1px solid var(--ink); }
+.opt {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.opt + .opt { border-left: 1px solid var(--ink); }
+.opt:hover { background: var(--paper-2); }
+.opt[aria-checked='true'] { background: var(--ink); color: var(--paper); }

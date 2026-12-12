@@ -38,8 +38,10 @@ type Props = {
 
 const when = new Intl.DateTimeFormat('fr', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`
-const mb = (b: number) => `${(b / 1e6).toFixed(b < 1e7 ? 1 : 0)} Mo`
+const num = new Intl.NumberFormat('fr', { maximumFractionDigits: 1 })
+const mb = (b: number) => (b < 1e5 ? 'moins de 0,1 Mo' : `${num.format(b / 1e6)} Mo`)
 const title = (m: Mode) => MODES.find((x) => x.id === m)!.title
+const label = (name: string) => (name ? `« ${name} »` : 'ce dossier')
 
 function sessionMeta(x: Session, f: Folder) {
   const kept = f.items.length - x.off.length
@@ -85,7 +87,7 @@ export function Home({ mode, onMode, sessions, folders, onFiles, onStart, ask, o
       case 'session':
         return [
           'Supprimer cette session ?',
-          <p>La sélection et les réglages de cette session seront effacés de ce navigateur. Le dossier « {folder(a.session.folder).name} » reste gardé.</p>,
+          <p>La sélection et les réglages de cette session seront effacés de ce navigateur. Le dossier {label(folder(a.session.folder).name)} reste gardé.</p>,
           <>{keep}<Button variant="solid" onClick={() => { close(); onDeleteSession(a.session.id) }}>Supprimer</Button></>,
         ]
       case 'folder': {
@@ -93,7 +95,7 @@ export function Home({ mode, onMode, sessions, folders, onFiles, onStart, ask, o
         return [
           'Retirer ce dossier ?',
           <p>
-            Les images de « {a.folder.name} » seront effacées de ce navigateur{n > 0 && `, avec ${plural(n, 'session')} qui l’utilise${n > 1 ? 'nt' : ''}`}.
+            Les images de {label(a.folder.name)} seront effacées de ce navigateur{n > 0 && `, avec ${plural(n, 'session')} qui l’utilise${n > 1 ? 'nt' : ''}`}.
             Les fichiers de ton ordinateur ne bougent pas.
           </p>,
           <>{keep}<Button variant="solid" onClick={() => { close(); onDeleteFolder(a.folder.id) }}>Retirer</Button></>,

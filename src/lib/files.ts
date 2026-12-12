@@ -5,11 +5,12 @@ const collator = new Intl.Collator('fr', { numeric: true })
 
 export const isImage = (f: File) => !f.name.startsWith('.') && (f.type.startsWith('image/') || EXT.test(f.name))
 
-export function toItems(files: File[]): Item[] {
-  return files
-    .filter(isImage)
-    .sort((a, b) => a.lastModified - b.lastModified || collator.compare(a.name, b.name))
-    .map((f, i) => ({ id: `${i}:${f.name}`, name: f.webkitRelativePath || f.name, url: URL.createObjectURL(f), date: f.lastModified }))
+export const sortImages = (files: File[]) =>
+  files.filter(isImage).sort((a, b) => a.lastModified - b.lastModified || collator.compare(a.name, b.name))
+
+export const toItem = (f: File): Item => {
+  const name = f.webkitRelativePath || f.name
+  return { id: `${name}|${f.size}|${f.lastModified}`, name, url: URL.createObjectURL(f), date: f.lastModified }
 }
 
 async function walk(entry: FileSystemEntry): Promise<File[]> {
@@ -23,7 +24,7 @@ async function walk(entry: FileSystemEntry): Promise<File[]> {
   }
 }
 
-export async function fromDrop(dt: DataTransfer): Promise<File[]> {
+export async function fromDrop(dt: DataTransfer) {
   const entries = [...dt.items].map((i) => i.webkitGetAsEntry()).filter((e): e is FileSystemEntry => !!e)
-  return (await Promise.all(entries.map(walk))).flat()
+  return { files: (await Promise.all(entries.map(walk))).flat(), name: entries[0]?.name ?? '' }
 }

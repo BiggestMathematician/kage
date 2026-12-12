@@ -4,7 +4,7 @@ import { fromDrop } from '../lib/files'
 import { Button } from './Button'
 import s from './Dropzone.module.css'
 
-export function Dropzone({ onFiles }: { onFiles: (files: File[]) => void }) {
+export function Dropzone({ onFiles }: { onFiles: (files: File[], name: string) => void }) {
   const input = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
   return (
@@ -12,7 +12,12 @@ export function Dropzone({ onFiles }: { onFiles: (files: File[]) => void }) {
       className={cx(s.zone, over && s.over)}
       onDragOver={(e) => { e.preventDefault(); setOver(true) }}
       onDragLeave={() => setOver(false)}
-      onDrop={async (e) => { e.preventDefault(); setOver(false); onFiles(await fromDrop(e.dataTransfer)) }}
+      onDrop={async (e) => {
+        e.preventDefault()
+        setOver(false)
+        const { files, name } = await fromDrop(e.dataTransfer)
+        onFiles(files, name)
+      }}
     >
       <span className={s.title}>Dépose un dossier d’images</span>
       <Button variant="solid" onClick={() => input.current?.click()}>Choisir un dossier</Button>
@@ -23,7 +28,11 @@ export function Dropzone({ onFiles }: { onFiles: (files: File[]) => void }) {
         type="file"
         multiple
         {...{ webkitdirectory: '' }}
-        onChange={(e) => { onFiles([...(e.target.files ?? [])]); e.target.value = '' }}
+        onChange={(e) => {
+          const files = [...(e.target.files ?? [])]
+          onFiles(files, files[0]?.webkitRelativePath.split('/')[0] ?? '')
+          e.target.value = ''
+        }}
       />
     </div>
   )

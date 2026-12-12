@@ -1,0 +1,97 @@
+import { useEffect, useState } from 'react'
+import { Button } from '../components/Button'
+import { Counter } from '../components/Counter'
+import { IconButton } from '../components/IconButton'
+import { Kbd } from '../components/Kbd'
+import { Segmented } from '../components/Segmented'
+import { Stage } from '../components/Stage'
+import { Swatches } from '../components/Swatches'
+import { Thumb } from '../components/Thumb'
+import { Topbar } from '../components/Topbar'
+import type { Item } from '../lib/files'
+import { useImage } from '../lib/image'
+import type { Fill, Zone } from '../lib/mask'
+import { MaskEditor, type Tool } from '../modes/MaskEditor'
+import s from './Screen.module.css'
+
+type Props = {
+  items: Item[]
+  zones: Record<string, Zone[]>
+  fill: Fill
+  onZones: (id: string, z: Zone[]) => void
+  onFill: (f: Fill) => void
+  onBack: () => void
+  onStart: () => void
+}
+
+export const COLORS = ['#151517', '#ece9e1', '#c8392b', '#3e5a6b']
+
+export function Prep({ items, zones, fill, onZones, onFill, onBack, onStart }: Props) {
+  const [i, setI] = useState(0)
+  const [tool, setTool] = useState<Tool>('lasso')
+  const it = items[i]
+  const img = useImage(it?.url)
+  const current = zones[it?.id] ?? []
+  const ready = items.filter((x) => zones[x.id]?.length).length
+  const go = (d: number) => setI((v) => Math.max(0, Math.min(items.length - 1, v + d)))
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') go(-1)
+      if (e.key === 'ArrowRight') go(1)
+      if (e.key === 'z' && (e.metaKey || e.ctrlKey)) onZones(it.id, current.slice(0, -1))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
+  return (
+    <div className={s.screen}>
+      <Topbar
+        center={<Counter current={i + 1} total={items.length} />}
+        right={<>
+          <span className="cap">{ready} / {items.length} prêtes</span>
+          <Button variant="solid" disabled={ready < items.length} onClick={onStart}>Lancer</Button>
+        </>}
+      />
+      <div className={s.work}>
+        <aside className={s.side}>
+          <Button size="sm" variant="ghost" onClick={onBack}>← Sélection</Button>
+          <div className={s.field}>
+            <span className="cap">Contour</span>
+            <Segmented label="Contour" value={tool} onChange={setTool} options={[{ value: 'lasso', label: 'Lasso' }, { value: 'poly', label: 'Polygone' }]} />
+            <p className={s.hint}>{tool === 'lasso' ? 'Maintiens et trace le contour.' : 'Clique chaque point ; ferme sur le premier, double-clic ou Entrée.'}</p>
+          </div>
+          <div className={s.field}>
+            <span className="cap">Intérieur</span>
+            <Segmented label="Intérieur" value={fill.erase ? 'erase' : 'fill'} onChange={(v) => onFill({ ...fill, erase: v === 'erase' })} options={[{ value: 'fill', label: 'Remplir' }, { value: 'erase', label: 'Gommer' }]} />
+          </div>
+          {!fill.erase && (
+            <div className={s.field}>
+              <span className="cap">Couleur</span>
+              <Swatches colors={COLORS} value={fill.color} onChange={(color) => onFill({ ...fill, color })} />
+            </div>
+          )}
+          <div className={s.field}>
+            <span className="cap">Zones — {current.length}</span>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <Button size="sm" disabled={!current.length} onClick={() => onZones(it.id, current.slice(0, -1))}>Annuler</Button>
+              <Button size="sm" disabled={!current.length} onClick={() => onZones(it.id, [])}>Effacer</Button>
+            </div>
+          </div>
+          <div className={s.keys}><Kbd>←</Kbd><Kbd>→</Kbd><span>image</span><Kbd>Esc</Kbd><span>tracé</span></div>
+        </aside>
+        <div className={s.view}>
+          <IconButton dir="prev" disabled={i === 0} onClick={() => go(-1)} />
+          <Stage checker>{img && <MaskEditor img={img} zones={current} fill={fill} tool={tool} onAdd={(z) => onZones(it.id, [...current, z])} />}</Stage>
+          <IconButton dir="next" disabled={i === items.length - 1} onClick={() => go(1)} />
+        </div>
+      </div>
+      <div className={s.strip}>
+        {items.map((x, k) => (
+          <Thumb key={x.id} src={x.url} index={k + 1} active={k === i} status={zones[x.id]?.length ? 'ready' : 'todo'} onClick={() => setI(k)} />
+        ))}
+      </div>
+    </div>
+  )
+}

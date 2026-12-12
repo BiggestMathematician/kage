@@ -10,7 +10,7 @@ import { SessionCard } from '../components/SessionCard'
 import { Topbar } from '../components/Topbar'
 import { AUTHOR, CONTRIBUTORS, REPO } from '../contributors'
 import { closeDeviceNotice, deviceNotice } from '../lib/device'
-import type { Folder, Session } from '../lib/sessions'
+import { sessionName, type Folder, type Session } from '../lib/sessions'
 import { ModeGuide } from '../modes/ModeGuide'
 import { MODES, type Mode } from '../modes/modes'
 import s from './Screen.module.css'
@@ -32,6 +32,7 @@ type Props = {
   onStart: (f: Folder, force?: boolean) => void
   ask: Ask
   onAsk: (a: Ask) => void
+  onRename: (id: string, name: string) => void
   onDeleteSession: (id: string) => void
   onDeleteFolder: (id: string) => void
 }
@@ -47,13 +48,14 @@ function sessionMeta(x: Session, f: Folder) {
   const kept = f.items.length - x.off.length
   const cut = Object.values(x.zones).filter((z) => z.length).length
   return [
+    sessionName(x.id) && (f.name || 'Dossier sans nom'),
     `${plural(kept, 'image')} gardée${kept > 1 ? 's' : ''} sur ${f.items.length}`,
     x.mode === 'mask' && `${cut} détourée${cut > 1 ? 's' : ''}`,
     when.format(x.savedAt),
   ].filter(Boolean).join(' · ')
 }
 
-export function Home({ mode, onMode, sessions, folders, onFiles, onStart, ask, onAsk, onDeleteSession, onDeleteFolder }: Props) {
+export function Home({ mode, onMode, sessions, folders, onFiles, onStart, ask, onAsk, onRename, onDeleteSession, onDeleteFolder }: Props) {
   const [help, setHelp] = useState<Mode | null>(null)
   const [notice, setNotice] = useState(deviceNotice)
   const folder = (id: string) => folders.find((f) => f.id === id)!
@@ -124,9 +126,11 @@ export function Home({ mode, onMode, sessions, folders, onFiles, onStart, ask, o
                 <SessionCard
                   key={x.id}
                   kicker={title(x.mode)}
-                  title={folder(x.folder).name}
+                  title={sessionName(x.id)}
+                  placeholder={folder(x.folder).name || 'Dossier sans nom'}
                   meta={sessionMeta(x, folder(x.folder))}
                   href={`#${x.id}`}
+                  onRename={(name) => onRename(x.id, name)}
                   onDelete={() => onAsk({ kind: 'session', session: x })}
                 />
               ))}

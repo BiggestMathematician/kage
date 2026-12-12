@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { App } from './App'
 import { sortImages } from './lib/files'
 import { addFolder, deleteFolder, listFolders, room, weight } from './lib/folders'
-import { deleteSession, listSessions, loadSession, newSession, type Folder, type Opened, type Session } from './lib/sessions'
+import { deleteSession, listSessions, loadSession, newSession, renameSession, type Folder, type Opened, type Session } from './lib/sessions'
 import type { Mode } from './modes/modes'
 import { Home, type Ask } from './screens/Home'
 
@@ -75,6 +75,7 @@ export function Root({ first }: { first: Opened | null }) {
       onStart={start}
       ask={ask}
       onAsk={setAsk}
+      onRename={(id, name) => { renameSession(id, name); refresh() }}
       onDeleteSession={(id) => deleteSession(id).then(refresh)}
       onDeleteFolder={(id) => deleteFolder(id, sessions).then(refresh)}
     />

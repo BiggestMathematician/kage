@@ -60,14 +60,16 @@ export function MaskEditor({ id, img, zones, fill, tool, onAdd }: Props) {
     if (tool === 'poly') for (const [x, y] of d) ctx.fillRect(x * w - 3 * px, y * h - 3 * px, 6 * px, 6 * px)
   }, [img, zones, fill, tick, hover, tool, w, h])
 
-  const pt = (e: PointerEvent): Point => {
+  const pt = (e: PointerEvent): Point | null => {
     const r = ref.current!.getBoundingClientRect()
+    if (!r.width || !r.height) return null
     const clamp = (v: number) => Math.round(Math.max(0, Math.min(1, v)) * 1e4) / 1e4
     return [clamp((e.clientX - r.left) / r.width), clamp((e.clientY - r.top) / r.height)]
   }
 
   const down = (e: PointerEvent) => {
     const p = pt(e)
+    if (!p) return
     if (tool === 'lasso') {
       e.currentTarget.setPointerCapture(e.pointerId)
       drawing.current = true
@@ -80,6 +82,7 @@ export function MaskEditor({ id, img, zones, fill, tool, onAdd }: Props) {
 
   const move = (e: PointerEvent) => {
     const p = pt(e)
+    if (!p) return
     if (tool === 'poly') return setHover(p)
     const d = draft.current
     if (drawing.current && dist(p, d[d.length - 1]) > 0.003) setDraft([...d, p])

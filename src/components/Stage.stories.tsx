@@ -14,4 +14,4 @@ export default meta
 type Story = StoryObj<typeof Stage>
 
 export const Default: Story = {}
-export const Checker: Story = { args: { checker: true, children: null } }
+export const Empty: Story = { args: { children: null } }

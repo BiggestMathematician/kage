@@ -59,7 +59,7 @@ export function Viewer({ items, mode, zones, fill, onBack }: Props) {
       />
       <div className={s.view}>
         <IconButton dir="prev" disabled={i === 0} onClick={() => go(-1)} />
-        <Stage checker={mode === 'mask' && fill.erase}>
+        <Stage>
           {img && mode === 'blur' && <BlurView img={img} amount={amount} />}
           {img && mode === 'caricature' && <CaricatureView img={img} amount={amount} />}
           {img && mode === 'mask' && <MaskView img={img} zones={zones[it.id] ?? []} fill={fill} reveal={reveal} />}

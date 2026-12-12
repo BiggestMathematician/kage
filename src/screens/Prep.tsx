@@ -83,7 +83,7 @@ export function Prep({ items, zones, fill, onZones, onFill, onBack, onStart }: P
         </aside>
         <div className={s.view}>
           <IconButton dir="prev" disabled={i === 0} onClick={() => go(-1)} />
-          <Stage checker>{img && <MaskEditor img={img} zones={current} fill={fill} tool={tool} onAdd={(z) => onZones(it.id, [...current, z])} />}</Stage>
+          <Stage>{img && <MaskEditor img={img} zones={current} fill={fill} tool={tool} onAdd={(z) => onZones(it.id, [...current, z])} />}</Stage>
           <IconButton dir="next" disabled={i === items.length - 1} onClick={() => go(1)} />
         </div>
       </div>

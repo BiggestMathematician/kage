@@ -20,7 +20,7 @@ function Demo({ kind }: { kind: 'blur' | 'mask' | 'caricature' }) {
   }
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, height: '100vh', padding: 24 }}>
-      <div style={{ display: 'flex', width: '100%', flex: 1 }}><Stage checker={kind === 'mask'}>{views[kind]}</Stage></div>
+      <div style={{ display: 'flex', width: '100%', flex: 1 }}><Stage>{views[kind]}</Stage></div>
       {kind === 'mask'
         ? <button className="cap" onClick={() => setReveal(!reveal)}>{reveal ? 'Masquer' : 'Révéler'}</button>
         : <Intensity label={kind === 'blur' ? 'Flou' : 'Caricature'} value={amount} onChange={setAmount} />}

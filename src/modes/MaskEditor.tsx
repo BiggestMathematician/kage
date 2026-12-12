@@ -90,7 +90,7 @@ export function MaskEditor({ img, zones, fill, tool, onAdd }: Props) {
           ref={ref}
           width={w}
           height={h}
-          style={{ ...size, cursor: 'crosshair', touchAction: 'none' }}
+          style={{ ...size, background: 'var(--checker)', cursor: 'crosshair', touchAction: 'none' }}
           onPointerDown={down}
           onPointerMove={move}
           onPointerUp={up}

@@ -11,5 +11,5 @@ export function MaskView({ img, zones, fill, reveal }: Props) {
   useEffect(() => {
     paintMask(ref.current!.getContext('2d')!, img, reveal ? [] : zones, fill)
   }, [img, zones, fill, reveal])
-  return <Fit w={w} h={h}>{(size) => <canvas ref={ref} width={w} height={h} style={size} />}</Fit>
+  return <Fit w={w} h={h}>{(size) => <canvas ref={ref} width={w} height={h} style={{ ...size, background: 'var(--checker)' }} />}</Fit>
 }

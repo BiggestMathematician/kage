@@ -6,7 +6,7 @@ import { ModeCard } from '../components/ModeCard'
 import { SessionCard } from '../components/SessionCard'
 import { Topbar } from '../components/Topbar'
 import { AUTHOR, CONTRIBUTORS, REPO } from '../contributors'
-import { muteDeviceNotice, takeDeviceNotice } from '../lib/device'
+import { closeDeviceNotice, deviceNotice } from '../lib/device'
 import { ModeGuide } from '../modes/ModeGuide'
 import { MODES, type Mode } from '../modes/modes'
 import s from './Screen.module.css'
@@ -22,7 +22,7 @@ type Props = {
 
 export function Home({ mode, onMode, onFiles, session, onResume, onClose }: Props) {
   const [help, setHelp] = useState<Mode | null>(null)
-  const [notice, setNotice] = useState(takeDeviceNotice)
+  const [notice, setNotice] = useState(deviceNotice)
   return (
     <div className={s.screen}>
       <Topbar />
@@ -54,7 +54,7 @@ export function Home({ mode, onMode, onFiles, session, onResume, onClose }: Prop
         />
       </main>
       <ModeGuide mode={help} onClose={() => setHelp(null)} />
-      <DeviceNotice open={notice} onClose={(mute) => { if (mute) muteDeviceNotice(); setNotice(false) }} />
+      <DeviceNotice open={notice} onClose={(mute) => { closeDeviceNotice(mute); setNotice(false) }} />
     </div>
   )
 }

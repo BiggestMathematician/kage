@@ -32,4 +32,14 @@ export const GUIDES: Record<Mode, Guide> = {
     ],
     keys: [[['←', '→'], 'image précédente / suivante'], [['↓', '↑'], '−25 % / +25 %']],
   },
+  zoom: {
+    steps: [
+      'Ouvre un dossier, puis décoche les images que tu ne veux pas montrer.',
+      'Lance. Chaque image est découpée en 10 morceaux égaux, et un seul, tiré au hasard, remplit l’écran : c’est le zoom à 100 %.',
+      'Dézoome avec −25 % ou au curseur. Le cadre s’élargit autour du morceau. À 0 %, tu vois l’image entière.',
+      'Autre morceau tire un nouveau morceau sur la même image et repart à 100 %.',
+      'Le morceau tiré est gardé : si tu reviens sur l’image, c’est le même.',
+    ],
+    keys: [[['←', '→'], 'image précédente / suivante'], [['↓', '↑'], '−25 % / +25 %']],
+  },
 }

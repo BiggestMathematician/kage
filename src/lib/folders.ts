@@ -21,7 +21,7 @@ export async function addFolder(files: File[], name: string) {
   if (same) return same
   navigator.storage?.persist?.().catch(() => {})
   await putFiles(picked.map((f, k) => [items[k].id, f]))
-  const folder: Folder = { id: uid(), name, items, savedAt: Date.now() }
+  const folder: Folder = { id: uid(), name, items, bytes: weight(picked), savedAt: Date.now() }
   await put('folders', folder.id, folder)
   return folder
 }

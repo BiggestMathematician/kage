@@ -6,7 +6,7 @@ import type { Fill, Zone } from './mask'
 
 export type Phase = 'select' | 'prep' | 'view'
 
-export type Folder = { id: string; name: string; items: Omit<Item, 'url'>[]; savedAt: number }
+export type Folder = { id: string; name: string; items: Omit<Item, 'url'>[]; bytes: number; savedAt: number }
 
 export type Session = {
   id: string
@@ -107,7 +107,8 @@ export async function migrate() {
   const old = newest(await get<Old>('meta', 'session').catch(() => undefined), parse<Old>(localStorage.getItem('kage:session')))
   if (old?.items?.length) {
     const { folder: name, items, screen: _, ...rest } = old
-    const folder: Folder = { id: uid(), name, items, savedAt: old.savedAt ?? Date.now() }
+    const blobs = await getFiles(items.map((i) => i.id)).catch(() => [])
+    const folder: Folder = { id: uid(), name, items, bytes: blobs.reduce((n, b) => n + (b?.size ?? 0), 0), savedAt: old.savedAt ?? Date.now() }
     await put('folders', folder.id, folder)
     saveSession({ ...rest, tiles: rest.tiles ?? {}, id: uid(), folder: folder.id })
     flush()

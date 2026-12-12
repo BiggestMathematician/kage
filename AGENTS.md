@@ -24,7 +24,7 @@ Avant d'écrire du CSS ou un composant, regarde ce qui existe :
 - Minimal et propre : aucune ligne superflue, pas de dépendance si quelques lignes suffisent.
 - Un commentaire tient sur une ligne, et seulement quand le code ne se suffit pas.
 - TypeScript strict, `npx tsc` doit passer.
-- Rien ne sort de la machine de l'utilisateur : pas d'appel réseau, pas d'analytics, pas de police distante. La session vit dans `localStorage` (`src/lib/session.ts`) et les images dans IndexedDB (`src/lib/idb.ts`).
+- Rien ne sort de la machine de l'utilisateur : pas d'appel réseau, pas d'analytics, pas de police distante. Chaque session a son id dans l'adresse (`#id`) et vit dans `localStorage` et IndexedDB (`src/lib/sessions.ts`) ; les dossiers sont gardés à part, une seule fois, et partagés entre sessions (`src/lib/folders.ts`).
 - Raccourcis clavier : toujours passer par `busy()` (`src/lib/keys.ts`) pour ne pas réagir pendant une saisie ou une modale.
 
 ## 3. Les textes
@@ -38,7 +38,7 @@ Avant d'écrire du CSS ou un composant, regarde ce qui existe :
 1. Déclare-le dans `MODES` (`src/modes/modes.ts`) : id, kanji, titre, phrase courte.
 2. Écris son rendu dans `src/modes/` et sa story dans `Modes.stories.tsx`.
 3. Ajoute son mode d'emploi dans `GUIDES` (`src/modes/guides.ts`).
-4. Branche-le dans `Viewer.tsx`. Tout réglage qui doit survivre à un rechargement passe par la session (`src/lib/session.ts`).
+4. Branche-le dans `Viewer.tsx`. Tout réglage qui doit survivre à un rechargement passe par la session (`src/lib/sessions.ts`).
 5. Si son kanji est nouveau, régénère la police : `npm i --no-save @fontsource/zen-kaku-gothic-new && python3 scripts/kanji.py 影霞墨拡<nouveau>`.
 
 ## 4. Les commits

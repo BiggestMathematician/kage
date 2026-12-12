@@ -1,7 +1,7 @@
 # 影 Kage
 
 Fait défiler un dossier local d’images en les cachant, puis les dévoile pas à pas.
-Tout se passe dans le navigateur : rien n’est envoyé en ligne. La session (dossier, sélection, zones) reste dans ce navigateur jusqu’à ce que tu la fermes.
+Tout se passe dans le navigateur : rien n’est envoyé en ligne. Tu peux avoir plusieurs sessions, une par onglet si tu veux ; elles et les dossiers ouverts restent dans ce navigateur jusqu’à ce que tu les supprimes.
 
 - **Flou** — chaque image part à 200 %, −25 % / +25 % ou slider au pas de 1 %.
 - **Zone mystère** — détourage au lasso ou au polygone, intérieur rempli (noir par défaut) ou gommé, puis Révéler.

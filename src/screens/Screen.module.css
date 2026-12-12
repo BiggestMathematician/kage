@@ -17,6 +17,7 @@
 .view { flex: 1; min-height: 0; display: flex; gap: 16px; padding: 16px 24px; }
 .view > button { align-self: center; flex-shrink: 0; }
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 64px; gap: 8px; padding: 12px 24px; overflow-x: auto; border-top: 1px solid var(--line); }
-.controls { display: flex; justify-content: center; align-items: center; gap: 24px; min-height: 104px; padding: 16px 24px; border-top: 1px solid var(--line); }
+.controls { position: relative; display: flex; justify-content: center; align-items: center; gap: 24px; min-height: 104px; padding: 16px 88px; border-top: 1px solid var(--line); }
+.corner { position: absolute; right: 24px; top: 50%; translate: 0 -50%; }
 .keys { display: flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: 12px; white-space: nowrap; }
 .keys span { margin-right: 10px; }

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Button } from '../components/Button'
 import { Counter } from '../components/Counter'
+import { FullscreenButton } from '../components/FullscreenButton'
 import { HelpButton } from '../components/HelpButton'
 import { IconButton } from '../components/IconButton'
 import { Intensity } from '../components/Intensity'
@@ -8,6 +9,7 @@ import { Kbd } from '../components/Kbd'
 import { Stage } from '../components/Stage'
 import { Topbar } from '../components/Topbar'
 import type { Item } from '../lib/files'
+import { leavingFullscreen, toggleFullscreen, useFullscreen } from '../lib/fullscreen'
 import { loadImage, useImage } from '../lib/image'
 import { busy } from '../lib/keys'
 import type { Fill, Zone } from '../lib/mask'
@@ -40,6 +42,7 @@ type Props = {
 
 export function Viewer({ title, items, mode, zones, fill, at: i, onAt, amount, onAmount: setAmount, reveal, onReveal: setReveal, tiles, onTile, onEdit, onBack }: Props) {
   const [help, setHelp] = useState(false)
+  const full = useFullscreen()
   const it = items[i]
   const img = useImage(it.url)
   const meta = MODES.find((m) => m.id === mode)!
@@ -71,7 +74,8 @@ export function Viewer({ title, items, mode, zones, fill, at: i, onAt, amount, o
       if (e.key === 'ArrowDown') setAmount(Math.max(0, value - 25))
       if (e.key === 'ArrowUp') setAmount(Math.min(max, value + 25))
       if (e.key.toLowerCase() === 'r') setReveal(!reveal)
-      if (e.key === 'Escape') onBack()
+      if (e.key.toLowerCase() === 'f' && document.fullscreenEnabled) toggleFullscreen()
+      if (e.key === 'Escape' && !leavingFullscreen()) onBack()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -107,7 +111,9 @@ export function Viewer({ title, items, mode, zones, fill, at: i, onAt, amount, o
         <div className={s.keys}>
           <Kbd>←</Kbd><Kbd>→</Kbd><span>image</span>
           {mode === 'mask' ? <><Kbd>R</Kbd><span>révéler</span></> : <><Kbd>↓</Kbd><Kbd>↑</Kbd><span>±25 %</span></>}
+          {document.fullscreenEnabled && <><Kbd>F</Kbd><span>plein écran</span></>}
         </div>
+        {document.fullscreenEnabled && <div className={s.corner}><FullscreenButton on={full} onClick={toggleFullscreen} /></div>}
       </div>
     </div>
   )

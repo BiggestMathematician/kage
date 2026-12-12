@@ -1,0 +1,13 @@
+.root { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink); cursor: pointer; }
+.root input { position: absolute; opacity: 0; pointer-events: none; }
+.box {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--paper);
+}
+.root input:checked + .box { background: var(--ink); }
+.root input:focus-visible + .box { outline: 1px solid var(--ink); outline-offset: 2px; }

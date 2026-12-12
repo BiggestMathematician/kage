@@ -1,8 +1,8 @@
-export const TILES = 10
+export const TILES = 20
 
-// Grille 5 × 2 dans le sens de l'image (2 × 5 si elle est en hauteur)
+// Grille 5 × 4 dans le sens de l'image (4 × 5 si elle est en hauteur)
 export function grid(w: number, h: number) {
-  return w >= h ? { cols: 5, rows: 2 } : { cols: 2, rows: 5 }
+  return w >= h ? { cols: 5, rows: 4 } : { cols: 4, rows: 5 }
 }
 
 // Cadrage à t = 1 sur le morceau, t = 0 sur l'image entière ; recul géométrique, morceau toujours dans le cadre

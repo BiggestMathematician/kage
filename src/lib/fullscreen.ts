@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 
 let exitedAt = 0
-document.addEventListener('fullscreenchange', () => document.fullscreenElement || (exitedAt = Date.now()))
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) exitedAt = Date.now()
+})
 
 // Échap sert d'abord à quitter le plein écran : on ne l'utilise pas pour autre chose juste après
 export const leavingFullscreen = () => !!document.fullscreenElement || Date.now() - exitedAt < 500

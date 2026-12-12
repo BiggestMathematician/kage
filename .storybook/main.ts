@@ -9,6 +9,7 @@ const config: StorybookConfig = {
     },
   ],
   framework: '@storybook/react-vite',
+  core: { disableTelemetry: true },
   viteFinal: (c) => ({ ...c, base: './' }),
 }
 export default config

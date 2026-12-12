@@ -1,7 +1,7 @@
 export type Mode = 'blur' | 'mask' | 'caricature'
 
 export const MODES: { id: Mode; kanji: string; title: string; text: string }[] = [
-  { id: 'blur', kanji: '霞', title: 'Flou', text: 'Chaque image part floutée à 200 % et se dévoile par paliers.' },
-  { id: 'mask', kanji: '影', title: 'Zone mystère', text: 'Tu détoures une ou plusieurs zones, noircies ou gommées, puis tu révèles.' },
-  { id: 'caricature', kanji: '墨', title: 'Caricature', text: 'Aplats et gribouillis à l’encre, formes déformées — à réduire jusqu’à l’original.' },
+  { id: 'blur', kanji: '霞', title: 'Flou', text: 'L’image arrive très floue. Tu enlèves le flou par paliers de 25 % ou au curseur.' },
+  { id: 'mask', kanji: '影', title: 'Zone mystère', text: 'Tu caches une ou plusieurs zones sur chaque image, puis tu les révèles quand tu veux.' },
+  { id: 'caricature', kanji: '墨', title: 'Caricature', text: 'L’image arrive déformée, en aplats et en traits d’encre. Tu baisses l’effet jusqu’à l’original.' },
 ]

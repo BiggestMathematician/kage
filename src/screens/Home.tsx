@@ -25,12 +25,15 @@ export function Home({ mode, onMode, onFiles, session, onResume, onClose }: Prop
       <Topbar />
       <main className={s.home}>
         <div className={s.hero}>
-          <span className="cap">Dossier local → défilement</span>
-          <h1>Montre l’image.<br />Pas tout de suite.</h1>
+          <h1>Cache l’image.<br />Dévoile-la petit à petit.</h1>
+          <p>
+            Ouvre un dossier, garde les images que tu veux montrer, puis fais-les défiler floutées, masquées ou caricaturées.
+            Tes images et ta progression restent dans ce navigateur, rien n’est envoyé en ligne.
+          </p>
         </div>
         {session && <SessionCard folder={session.folder} meta={session.meta} onResume={onResume} onClose={onClose} />}
         <section className={s.step}>
-          <span className="cap">01 — Mode</span>
+          <span className="cap">1 — Choisis un mode</span>
           <div className={s.modes}>
             {MODES.map((m, i) => (
               <ModeCard key={m.id} index={i + 1} kanji={m.kanji} title={m.title} text={m.text} selected={m.id === mode} onSelect={() => onMode(m.id)} onHelp={() => setHelp(m.id)} />
@@ -38,7 +41,7 @@ export function Home({ mode, onMode, onFiles, session, onResume, onClose }: Prop
           </div>
         </section>
         <section className={s.step}>
-          <span className="cap">02 — Dossier</span>
+          <span className="cap">2 — Ouvre un dossier</span>
           <Dropzone onFiles={onFiles} />
         </section>
         <Footer

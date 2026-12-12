@@ -1,6 +1,7 @@
 .screen { display: flex; flex-direction: column; height: 100%; }
 .home { width: 100%; max-width: 1080px; margin: 0 auto; padding: 56px 24px; display: grid; gap: 48px; align-content: start; overflow: auto; }
-.hero { display: grid; gap: 12px; }
+.hero { display: grid; gap: 16px; }
+.hero p { max-width: 560px; color: var(--ink-2); font-size: 15px; }
 .hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
 .step { display: grid; gap: 16px; }
 .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }

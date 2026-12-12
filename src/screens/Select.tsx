@@ -26,7 +26,7 @@ export function Select({ items, off, broken, mode, onMode, onToggle, onBroken, o
   return (
     <div className={s.screen}>
       <Topbar
-        center={<span className="cap">{n} / {items.length} retenues</span>}
+        center={<span className="cap">{n} sur {items.length} gardées</span>}
         right={<Button variant="solid" disabled={!n} onClick={onNext}>{mode === 'mask' ? 'Détourer' : 'Lancer'}</Button>}
       />
       <div className={s.tools}>

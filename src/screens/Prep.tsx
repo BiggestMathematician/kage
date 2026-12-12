@@ -67,7 +67,7 @@ export function Prep({ items, zones, fill, at: i, onAt, onZones, onFill, onBack,
           <div className={s.field}>
             <span className="cap">Contour</span>
             <Segmented label="Contour" value={tool} onChange={setTool} options={[{ value: 'lasso', label: 'Lasso' }, { value: 'poly', label: 'Polygone' }]} />
-            <p className={s.hint}>{tool === 'lasso' ? 'Maintiens et trace le contour.' : 'Clique chaque point ; ferme sur le premier, double-clic ou Entrée.'}</p>
+            <p className={s.hint}>{tool === 'lasso' ? 'Garde le clic enfoncé et fais le tour de la zone.' : 'Clique point par point. Pour fermer : reclique sur le premier point, double-clic ou Entrée.'}</p>
           </div>
           <div className={s.field}>
             <span className="cap">Intérieur</span>

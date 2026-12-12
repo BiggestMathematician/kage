@@ -19,9 +19,9 @@ export function Dropzone({ onFiles }: { onFiles: (files: File[], name: string) =
         onFiles(files, name)
       }}
     >
-      <span className={s.title}>Dépose un dossier d’images</span>
-      <Button variant="solid" onClick={() => input.current?.click()}>Choisir un dossier</Button>
-      <span className="cap">Lecture locale — rien ne quitte ta machine</span>
+      <span className={s.title}>Glisse un dossier ici</span>
+      <Button variant="solid" onClick={() => input.current?.click()}>Ouvrir un dossier</Button>
+      <span className="cap">Les images ne quittent pas ton ordinateur</span>
       <input
         ref={input}
         className={s.input}

@@ -6,7 +6,7 @@ const meta: Meta<typeof ModeCard> = {
   title: 'Composants/ModeCard',
   component: ModeCard,
   decorators: [(S) => <div style={{ width: 300 }}><S /></div>],
-  args: { index: 1, kanji: '霞', title: 'Flou', text: 'L’image part floutée à 200 % et se dévoile par paliers.', onHelp: fn() },
+  args: { index: 1, kanji: '霞', title: 'Flou', text: 'L’image arrive très floue. Tu enlèves le flou par paliers de 25 % ou au curseur.', onHelp: fn() },
 }
 export default meta
 type Story = StoryObj<typeof ModeCard>

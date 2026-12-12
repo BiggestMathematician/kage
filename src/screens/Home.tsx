@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { Dropzone } from '../components/Dropzone'
 import { ModeCard } from '../components/ModeCard'
 import { SessionCard } from '../components/SessionCard'
 import { Topbar } from '../components/Topbar'
+import { ModeGuide } from '../modes/ModeGuide'
 import { MODES, type Mode } from '../modes/modes'
 import s from './Screen.module.css'
 
@@ -15,6 +17,7 @@ type Props = {
 }
 
 export function Home({ mode, onMode, onFiles, session, onResume, onClose }: Props) {
+  const [help, setHelp] = useState<Mode | null>(null)
   return (
     <div className={s.screen}>
       <Topbar />
@@ -28,7 +31,7 @@ export function Home({ mode, onMode, onFiles, session, onResume, onClose }: Prop
           <span className="cap">01 — Mode</span>
           <div className={s.modes}>
             {MODES.map((m, i) => (
-              <ModeCard key={m.id} index={i + 1} kanji={m.kanji} title={m.title} text={m.text} selected={m.id === mode} onSelect={() => onMode(m.id)} />
+              <ModeCard key={m.id} index={i + 1} kanji={m.kanji} title={m.title} text={m.text} selected={m.id === mode} onSelect={() => onMode(m.id)} onHelp={() => setHelp(m.id)} />
             ))}
           </div>
         </section>
@@ -41,6 +44,7 @@ export function Home({ mode, onMode, onFiles, session, onResume, onClose }: Prop
           <a href="./storybook/">Composants</a>
         </footer>
       </main>
+      <ModeGuide mode={help} onClose={() => setHelp(null)} />
     </div>
   )
 }

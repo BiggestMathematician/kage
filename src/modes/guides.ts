@@ -20,7 +20,7 @@ export const GUIDES: Record<Mode, Guide> = {
       'Sur le côté, choisis Remplir (noir par défaut, ou une autre couleur) ou Gommer pour rendre la zone transparente. Ce réglage vaut pour toutes les images.',
       'Pendant le défilement, Révéler montre l’image entière. Elle se cache de nouveau à l’image suivante.',
     ],
-    keys: [[['←', '→'], 'image précédente / suivante'], [['Échap'], 'abandonner le tracé'], [['⌘', 'Z'], 'retirer la dernière zone'], [['R'], 'révéler']],
+    keys: [[['←', '→'], 'image précédente / suivante'], [['Échap'], 'abandonner le tracé'], [['Ctrl/⌘', 'Z'], 'retirer la dernière zone'], [['R'], 'révéler']],
   },
   caricature: {
     steps: [

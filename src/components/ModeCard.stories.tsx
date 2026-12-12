@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { fn } from '@storybook/test'
 import { ModeCard } from './ModeCard'
 
 const meta: Meta<typeof ModeCard> = {
   title: 'Composants/ModeCard',
   component: ModeCard,
   decorators: [(S) => <div style={{ width: 300 }}><S /></div>],
-  args: { index: 1, kanji: '霞', title: 'Flou', text: 'L’image part floutée à 200 % et se dévoile par paliers.' },
+  args: { index: 1, kanji: '霞', title: 'Flou', text: 'L’image part floutée à 200 % et se dévoile par paliers.', onHelp: fn() },
 }
 export default meta
 type Story = StoryObj<typeof ModeCard>

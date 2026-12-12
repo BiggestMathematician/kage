@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button } from '../components/Button'
 import { Counter } from '../components/Counter'
+import { HelpButton } from '../components/HelpButton'
 import { IconButton } from '../components/IconButton'
 import { Kbd } from '../components/Kbd'
 import { Segmented } from '../components/Segmented'
@@ -13,6 +14,7 @@ import { useImage } from '../lib/image'
 import { busy } from '../lib/keys'
 import type { Fill, Zone } from '../lib/mask'
 import { MaskEditor, type Tool } from '../modes/MaskEditor'
+import { ModeGuide } from '../modes/ModeGuide'
 import s from './Screen.module.css'
 
 type Props = {
@@ -31,6 +33,7 @@ export const COLORS = ['#151517', '#ece9e1', '#c8392b', '#3e5a6b']
 
 export function Prep({ items, zones, fill, at: i, onAt, onZones, onFill, onBack, onStart }: Props) {
   const [tool, setTool] = useState<Tool>('lasso')
+  const [help, setHelp] = useState(false)
   const it = items[i]
   const img = useImage(it?.url)
   const current = zones[it?.id] ?? []
@@ -53,6 +56,7 @@ export function Prep({ items, zones, fill, at: i, onAt, onZones, onFill, onBack,
       <Topbar
         center={<Counter current={i + 1} total={items.length} />}
         right={<>
+          <HelpButton label="Comment détourer" onClick={() => setHelp(true)} />
           <span className="cap">{ready} / {items.length} prêtes</span>
           <Button variant="solid" disabled={ready < items.length} onClick={onStart}>Lancer</Button>
         </>}
@@ -90,6 +94,7 @@ export function Prep({ items, zones, fill, at: i, onAt, onZones, onFill, onBack,
           <IconButton dir="next" disabled={i === items.length - 1} onClick={() => go(1)} />
         </div>
       </div>
+      <ModeGuide mode={help ? 'mask' : null} onClose={() => setHelp(false)} />
       <div className={s.strip}>
         {items.map((x, k) => (
           <Thumb key={x.id} src={x.url} index={k + 1} active={k === i} status={zones[x.id]?.length ? 'ready' : 'todo'} onClick={() => onAt(k)} />

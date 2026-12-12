@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useReducer, useRef, useState, type PointerEvent } from 'react'
 import { Fit } from '../components/Fit'
 import { canvasSize } from '../lib/image'
 import { outline, paintMask, type Fill, type Point, type Zone } from '../lib/mask'
@@ -12,12 +12,18 @@ const dist = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1])
 export function MaskEditor({ img, zones, fill, tool, onAdd }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
   const drawing = useRef(false)
-  const [draft, setDraft] = useState<Zone>([])
+  const draft = useRef<Zone>([])
+  const [tick, redraw] = useReducer((x: number) => x + 1, 0)
   const [hover, setHover] = useState<Point | null>(null)
   const { w, h } = canvasSize(img, 2000)
 
-  const commit = (z: Zone) => {
-    if (z.length >= 3) onAdd(z)
+  const setDraft = (z: Zone) => {
+    draft.current = z
+    redraw()
+  }
+
+  const commit = () => {
+    if (draft.current.length >= 3) onAdd(draft.current)
     setDraft([])
   }
 
@@ -26,8 +32,8 @@ export function MaskEditor({ img, zones, fill, tool, onAdd }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setDraft([])
-      if (e.key === 'Enter') commit(draft)
-      if (e.key === 'Backspace') setDraft((d) => d.slice(0, -1))
+      if (e.key === 'Enter') commit()
+      if (e.key === 'Backspace') setDraft(draft.current.slice(0, -1))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -39,11 +45,12 @@ export function MaskEditor({ img, zones, fill, tool, onAdd }: Props) {
     const px = w / (c.clientWidth || w)
     paintMask(ctx, img, zones, fill)
     outline(ctx, zones, '#c8392b', 1.5 * px)
-    const live = tool === 'poly' && hover && draft.length ? [...draft, hover] : draft
+    const d = draft.current
+    const live = tool === 'poly' && hover && d.length ? [...d, hover] : d
     outline(ctx, [live], '#c8392b', 2 * px, true)
     ctx.fillStyle = '#c8392b'
-    if (tool === 'poly') for (const [x, y] of draft) ctx.fillRect(x * w - 3 * px, y * h - 3 * px, 6 * px, 6 * px)
-  }, [img, zones, fill, draft, hover, tool, w, h])
+    if (tool === 'poly') for (const [x, y] of d) ctx.fillRect(x * w - 3 * px, y * h - 3 * px, 6 * px, 6 * px)
+  }, [img, zones, fill, tick, hover, tool, w, h])
 
   const pt = (e: PointerEvent): Point => {
     const r = ref.current!.getBoundingClientRect()
@@ -58,20 +65,22 @@ export function MaskEditor({ img, zones, fill, tool, onAdd }: Props) {
       drawing.current = true
       return setDraft([p])
     }
-    if (draft.length >= 3 && dist(p, draft[0]) < 0.015) commit(draft)
-    else setDraft([...draft, p])
+    const d = draft.current
+    if (d.length >= 3 && dist(p, d[0]) < 0.015) commit()
+    else setDraft([...d, p])
   }
 
   const move = (e: PointerEvent) => {
     const p = pt(e)
     if (tool === 'poly') return setHover(p)
-    if (drawing.current && dist(p, draft[draft.length - 1]) > 0.003) setDraft([...draft, p])
+    const d = draft.current
+    if (drawing.current && dist(p, d[d.length - 1]) > 0.003) setDraft([...d, p])
   }
 
   const up = () => {
     if (tool !== 'lasso' || !drawing.current) return
     drawing.current = false
-    commit(draft)
+    commit()
   }
 
   return (
@@ -86,7 +95,7 @@ export function MaskEditor({ img, zones, fill, tool, onAdd }: Props) {
           onPointerMove={move}
           onPointerUp={up}
           onPointerLeave={() => setHover(null)}
-          onDoubleClick={() => tool === 'poly' && commit(draft)}
+          onDoubleClick={() => tool === 'poly' && commit()}
         />
       )}
     </Fit>

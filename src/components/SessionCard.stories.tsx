@@ -6,7 +6,7 @@ const meta: Meta<typeof SessionCard> = {
   title: 'Composants/SessionCard',
   component: SessionCard,
   decorators: [(S) => <div style={{ width: 640 }}><S /></div>],
-  args: { folder: 'Vacances 2026', meta: '24 images gardées sur 31 · Zone mystère · 9 détourées', onResume: fn(), onClose: fn() },
+  args: { kicker: 'Zone mystère', title: 'Vacances 2026', meta: '24 images gardées sur 31 · 9 détourées · 12 déc. 19:30', href: '#', onDelete: fn() },
 }
 export default meta
 

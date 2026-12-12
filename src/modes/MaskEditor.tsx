@@ -2,15 +2,16 @@ import { useEffect, useReducer, useRef, useState, type PointerEvent } from 'reac
 import { Fit } from '../components/Fit'
 import { canvasSize } from '../lib/image'
 import { busy } from '../lib/keys'
+import { DRAFT } from '../lib/session'
 import { outline, paintMask, type Fill, type Point, type Zone } from '../lib/mask'
 
 export type Tool = 'lasso' | 'poly'
 
-type Props = { img: HTMLImageElement; zones: Zone[]; fill: Fill; tool: Tool; onAdd: (z: Zone) => void }
+type Props = { id: string; img: HTMLImageElement; zones: Zone[]; fill: Fill; tool: Tool; onAdd: (z: Zone) => void }
 
 const dist = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1])
 
-export function MaskEditor({ img, zones, fill, tool, onAdd }: Props) {
+export function MaskEditor({ id, img, zones, fill, tool, onAdd }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
   const drawing = useRef(false)
   const draft = useRef<Zone>([])
@@ -20,6 +21,7 @@ export function MaskEditor({ img, zones, fill, tool, onAdd }: Props) {
 
   const setDraft = (z: Zone) => {
     draft.current = z
+    if (tool === 'poly') localStorage.setItem(DRAFT, JSON.stringify({ id, z }))
     redraw()
   }
 
@@ -28,7 +30,11 @@ export function MaskEditor({ img, zones, fill, tool, onAdd }: Props) {
     setDraft([])
   }
 
-  useEffect(() => setDraft([]), [img, tool])
+  // Un polygone commencé survit au rechargement
+  useEffect(() => {
+    const saved = JSON.parse(localStorage.getItem(DRAFT) ?? 'null')
+    setDraft(tool === 'poly' && saved?.id === id ? saved.z : [])
+  }, [id, tool])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

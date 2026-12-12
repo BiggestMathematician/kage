@@ -23,6 +23,8 @@ type Props = {
   fill: Fill
   at: number
   onAt: (i: number) => void
+  tool: Tool
+  onTool: (t: Tool) => void
   onZones: (id: string, z: Zone[]) => void
   onFill: (f: Fill) => void
   onBack: () => void
@@ -31,8 +33,7 @@ type Props = {
 
 export const COLORS = ['#151517', '#ece9e1', '#c8392b', '#3e5a6b']
 
-export function Prep({ items, zones, fill, at: i, onAt, onZones, onFill, onBack, onStart }: Props) {
-  const [tool, setTool] = useState<Tool>('lasso')
+export function Prep({ items, zones, fill, at: i, onAt, tool, onTool: setTool, onZones, onFill, onBack, onStart }: Props) {
   const [help, setHelp] = useState(false)
   const it = items[i]
   const img = useImage(it?.url)
@@ -90,7 +91,7 @@ export function Prep({ items, zones, fill, at: i, onAt, onZones, onFill, onBack,
         </aside>
         <div className={s.view}>
           <IconButton dir="prev" disabled={i === 0} onClick={() => go(-1)} />
-          <Stage>{img && <MaskEditor img={img} zones={current} fill={fill} tool={tool} onAdd={(z) => onZones(it.id, [...current, z])} />}</Stage>
+          <Stage>{img && <MaskEditor id={it.id} img={img} zones={current} fill={fill} tool={tool} onAdd={(z) => onZones(it.id, [...current, z])} />}</Stage>
           <IconButton dir="next" disabled={i === items.length - 1} onClick={() => go(1)} />
         </div>
       </div>

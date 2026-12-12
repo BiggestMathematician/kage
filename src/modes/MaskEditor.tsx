@@ -54,7 +54,7 @@ export function MaskEditor({ img, zones, fill, tool, onAdd }: Props) {
 
   const pt = (e: PointerEvent): Point => {
     const r = ref.current!.getBoundingClientRect()
-    const clamp = (v: number) => Math.max(0, Math.min(1, v))
+    const clamp = (v: number) => Math.round(Math.max(0, Math.min(1, v)) * 1e4) / 1e4
     return [clamp((e.clientX - r.left) / r.width), clamp((e.clientY - r.top) / r.height)]
   }
 

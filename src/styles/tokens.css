@@ -1,0 +1,15 @@
+:root {
+  --paper: #ece9e1;
+  --paper-2: #e2ded3;
+  --paper-3: #d3cec0;
+  --ink: #151517;
+  --ink-2: #5b5a55;
+  --ink-3: #8e8c85;
+  --line: rgba(21, 21, 23, 0.14);
+  --accent: #c8392b;
+  --ui: 'Space Grotesk Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --jp: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --checker: repeating-conic-gradient(var(--paper-2) 0 25%, var(--paper) 0 50%) 0 0 / 16px 16px;
+}

@@ -2,7 +2,7 @@ import { useEffect, useReducer, useRef, useState, type PointerEvent } from 'reac
 import { Fit } from '../components/Fit'
 import { canvasSize } from '../lib/image'
 import { busy } from '../lib/keys'
-import { DRAFT } from '../lib/session'
+import { draftKey } from '../lib/sessions'
 import { outline, paintMask, type Fill, type Point, type Zone } from '../lib/mask'
 
 export type Tool = 'lasso' | 'poly'
@@ -21,7 +21,7 @@ export function MaskEditor({ id, img, zones, fill, tool, onAdd }: Props) {
 
   const setDraft = (z: Zone) => {
     draft.current = z
-    if (tool === 'poly') localStorage.setItem(DRAFT, JSON.stringify({ id, z }))
+    if (tool === 'poly') localStorage.setItem(draftKey(), JSON.stringify({ id, z }))
     redraw()
   }
 
@@ -32,7 +32,7 @@ export function MaskEditor({ id, img, zones, fill, tool, onAdd }: Props) {
 
   // Un polygone commencé survit au rechargement
   useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem(DRAFT) ?? 'null')
+    const saved = JSON.parse(localStorage.getItem(draftKey()) ?? 'null')
     setDraft(tool === 'poly' && saved?.id === id ? saved.z : [])
   }, [id, tool])
 

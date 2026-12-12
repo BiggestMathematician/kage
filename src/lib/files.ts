@@ -13,8 +13,6 @@ export const toMeta = (f: File): Omit<Item, 'url'> => {
   return { id: `${name}|${f.size}|${f.lastModified}`, name, date: f.lastModified }
 }
 
-export const toItem = (f: File): Item => ({ ...toMeta(f), url: URL.createObjectURL(f) })
-
 async function walk(entry: FileSystemEntry): Promise<File[]> {
   if (entry.isFile) return [await new Promise<File>((res, rej) => (entry as FileSystemFileEntry).file(res, rej))]
   const reader = (entry as FileSystemDirectoryEntry).createReader()

@@ -58,7 +58,3 @@ export async function getFiles(keys: string[]) {
   await done(s.transaction)
   return reqs.map((r) => r.result as Blob | undefined)
 }
-
-export const getMeta = <T>(key: string) => get<T>('meta', key)
-export const putMeta = (key: string, value: unknown) => put('meta', key, value)
-export const clearAll = () => Promise.resolve()

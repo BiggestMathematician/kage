@@ -18,11 +18,22 @@ import { ModeGuide } from '../modes/ModeGuide'
 import { MODES, type Mode } from '../modes/modes'
 import s from './Screen.module.css'
 
-type Props = { items: Item[]; mode: Mode; zones: Record<string, Zone[]>; fill: Fill; at: number; onAt: (i: number) => void; onEdit: () => void; onBack: () => void }
+type Props = {
+  items: Item[]
+  mode: Mode
+  zones: Record<string, Zone[]>
+  fill: Fill
+  at: number
+  onAt: (i: number) => void
+  amount: number
+  onAmount: (v: number) => void
+  reveal: boolean
+  onReveal: (v: boolean) => void
+  onEdit: () => void
+  onBack: () => void
+}
 
-export function Viewer({ items, mode, zones, fill, at: i, onAt, onEdit, onBack }: Props) {
-  const [amount, setAmount] = useState(200)
-  const [reveal, setReveal] = useState(false)
+export function Viewer({ items, mode, zones, fill, at: i, onAt, amount, onAmount: setAmount, reveal, onReveal: setReveal, onEdit, onBack }: Props) {
   const [help, setHelp] = useState(false)
   const it = items[i]
   const img = useImage(it.url)
@@ -45,9 +56,9 @@ export function Viewer({ items, mode, zones, fill, at: i, onAt, onEdit, onBack }
       if (busy(e)) return
       if (e.key === 'ArrowLeft') go(-1)
       if (e.key === 'ArrowRight') go(1)
-      if (e.key === 'ArrowDown') setAmount((v) => Math.max(0, v - 25))
-      if (e.key === 'ArrowUp') setAmount((v) => Math.min(200, v + 25))
-      if (e.key.toLowerCase() === 'r') setReveal((v) => !v)
+      if (e.key === 'ArrowDown') setAmount(Math.max(0, amount - 25))
+      if (e.key === 'ArrowUp') setAmount(Math.min(200, amount + 25))
+      if (e.key.toLowerCase() === 'r') setReveal(!reveal)
       if (e.key === 'Escape') onBack()
     }
     window.addEventListener('keydown', onKey)

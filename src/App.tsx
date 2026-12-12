@@ -2,47 +2,48 @@ import { useEffect, useState } from 'react'
 import { Button } from './components/Button'
 import { Modal } from './components/Modal'
 import { sortImages, toItem, type Item } from './lib/files'
-import { clearFiles, getFiles, putFiles } from './lib/idb'
+import { putFiles } from './lib/idb'
 import type { Fill, Zone } from './lib/mask'
-import { clearSession, readSession, writeSession, type Phase } from './lib/session'
+import { clearSession, saveSession, type Phase, type Session } from './lib/session'
+import type { Tool } from './modes/MaskEditor'
 import { MODES, type Mode } from './modes/modes'
 import { Home } from './screens/Home'
 import { Prep } from './screens/Prep'
 import { Select } from './screens/Select'
 import { Viewer } from './screens/Viewer'
 
-const saved = readSession()
 const INK: Fill = { color: '#151517', erase: false }
 
 type Pending = { files: File[]; name: string } | 'close' | null
 
-export function App() {
-  const [phase, setPhase] = useState<Phase>('home')
+type Props = { saved: { session: Session; items: Item[] } | null }
+
+export function App({ saved: restored }: Props) {
+  const saved = restored?.session
+  const [phase, setPhase] = useState<Phase>(saved?.screen ?? 'home')
   const [last, setLast] = useState(saved?.phase ?? 'select')
   const [mode, setMode] = useState<Mode>(saved?.mode ?? 'blur')
   const [folder, setFolder] = useState(saved?.folder ?? '')
-  const [items, setItems] = useState<Item[]>([])
+  const [items, setItems] = useState<Item[]>(restored?.items ?? [])
   const [off, setOff] = useState(new Set(saved?.off))
   const [broken, setBroken] = useState(new Set(saved?.broken))
   const [zones, setZones] = useState<Record<string, Zone[]>>(saved?.zones ?? {})
   const [fill, setFill] = useState<Fill>(saved?.fill ?? INK)
   const [at, setAt] = useState(saved?.at ?? 0)
+  const [amount, setAmount] = useState(saved?.amount ?? 200)
+  const [reveal, setReveal] = useState(saved?.reveal ?? false)
+  const [tool, setTool] = useState<Tool>(saved?.tool ?? 'lasso')
   const [pending, setPending] = useState<Pending>(null)
   const chosen = items.filter((i) => !off.has(i.id))
   const pos = Math.min(at, Math.max(0, chosen.length - 1))
 
   useEffect(() => {
-    if (!saved) return
-    getFiles(saved.items.map((i) => i.id)).then(
-      (blobs) => setItems(saved.items.flatMap((m, k) => (blobs[k] ? [{ ...m, url: URL.createObjectURL(blobs[k]) }] : []))),
-      () => {},
-    )
-  }, [])
-
-  useEffect(() => {
     if (!items.length) return
-    writeSession({ folder, items: items.map(({ url: _, ...m }) => m), mode, off: [...off], broken: [...broken], zones, fill, phase: last, at })
-  }, [folder, items, mode, off, broken, zones, fill, last, at])
+    saveSession({
+      folder, items: items.map(({ url: _, ...m }) => m), mode, off: [...off], broken: [...broken],
+      zones, fill, screen: phase, phase: last, at, amount, reveal, tool,
+    })
+  }, [folder, items, mode, off, broken, zones, fill, phase, last, at, amount, reveal, tool])
 
   const go = (p: Phase) => {
     setPhase(p)
@@ -57,6 +58,8 @@ export function App() {
     setBroken(new Set())
     setZones({})
     setAt(0)
+    setAmount(200)
+    setReveal(false)
   }
 
   const open = (files: File[], name: string) => {
@@ -64,6 +67,7 @@ export function App() {
     const next = picked.map(toItem)
     reset(next, name)
     if (!next.length) clearSession()
+    navigator.storage?.persist?.().catch(() => {})
     putFiles(picked.map((f, k) => [next[k].id, f])).catch(() => {})
     go('select')
   }
@@ -72,7 +76,6 @@ export function App() {
     reset([], '')
     setLast('select')
     clearSession()
-    clearFiles().catch(() => {})
   }
 
   const toggle = (ids: string[], on: boolean) =>
@@ -126,7 +129,7 @@ export function App() {
         {confirm}
       </>
     )
-  if (phase === 'select')
+  if (phase === 'select' || !chosen.length)
     return (
       <Select
         items={items}
@@ -148,11 +151,19 @@ export function App() {
         fill={fill}
         at={pos}
         onAt={setAt}
+        tool={tool}
+        onTool={setTool}
         onFill={setFill}
         onZones={(id, z) => setZones((all) => ({ ...all, [id]: z }))}
         onBack={() => go('select')}
         onStart={() => go('view')}
       />
     )
-  return <Viewer items={chosen} mode={mode} zones={zones} fill={fill} at={pos} onAt={setAt} onEdit={() => go(mode === 'mask' ? 'prep' : 'select')} onBack={() => go('home')} />
+  return (
+    <Viewer
+      items={chosen} mode={mode} zones={zones} fill={fill} at={pos} onAt={setAt}
+      amount={amount} onAmount={setAmount} reveal={reveal} onReveal={setReveal}
+      onEdit={() => go(mode === 'mask' ? 'prep' : 'select')} onBack={() => go('home')}
+    />
+  )
 }

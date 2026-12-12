@@ -50,7 +50,7 @@ export function MaskEditor({ id, img, zones, fill, tool, onAdd }: Props) {
   useEffect(() => {
     const c = ref.current!
     const ctx = c.getContext('2d')!
-    const px = w / (c.clientWidth || w)
+    const px = Math.max(1, w / 900)
     paintMask(ctx, img, zones, fill)
     outline(ctx, zones, '#c8392b', 1.5 * px)
     const d = draft.current

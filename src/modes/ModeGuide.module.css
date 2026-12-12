@@ -1,0 +1,6 @@
+.steps { display: grid; gap: 14px; padding: 0; list-style: none; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 28px 1fr; color: var(--ink); counter-increment: step; }
+.steps li::before { content: counter(step, decimal-leading-zero); font: 500 12px/1.9 var(--mono); color: var(--ink-3); }
+.keys { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.key { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.key span:last-child { margin-left: 6px; }

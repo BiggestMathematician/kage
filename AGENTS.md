@@ -33,6 +33,14 @@ Avant d'écrire du CSS ou un composant, regarde ce qui existe :
 - Pas de langage d'IA ou de marketing : pas de « plonge dans », « découvre », « sans effort », « magique », « fluide », « en un clin d'œil », pas d'emoji, pas de superlatifs.
 - Les modes d'emploi sont dans `src/modes/guides.ts` : si tu changes un comportement, mets le guide à jour dans le même commit.
 
+### Ajouter un mode
+
+1. Déclare-le dans `MODES` (`src/modes/modes.ts`) : id, kanji, titre, phrase courte.
+2. Écris son rendu dans `src/modes/` et sa story dans `Modes.stories.tsx`.
+3. Ajoute son mode d'emploi dans `GUIDES` (`src/modes/guides.ts`).
+4. Branche-le dans `Viewer.tsx`. Tout réglage qui doit survivre à un rechargement passe par la session (`src/lib/session.ts`).
+5. Si son kanji est nouveau, régénère `src/styles/kanji.css`.
+
 ## 4. Les commits
 
 - Très petits : un changement = un commit.

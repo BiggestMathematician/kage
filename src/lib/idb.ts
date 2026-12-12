@@ -1,12 +1,12 @@
-type Store = 'files' | 'meta'
+type Store = 'files' | 'folders' | 'sessions' | 'meta'
 
 let db: Promise<IDBDatabase> | undefined
 
 const open = () =>
   (db ??= new Promise((res, rej) => {
-    const r = indexedDB.open('kage', 2)
+    const r = indexedDB.open('kage', 3)
     r.onupgradeneeded = () => {
-      for (const s of ['files', 'meta']) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s)
+      for (const s of ['files', 'folders', 'sessions']) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s)
     }
     r.onsuccess = () => res(r.result)
     r.onerror = () => rej(r.error)
@@ -22,11 +22,33 @@ const done = (t: IDBTransaction) =>
     t.onerror = t.onabort = () => rej(t.error)
   })
 
+export async function get<T>(store: Store, key: string) {
+  const r = (await tx(store)).objectStore(store).get(key)
+  await done(r.transaction!)
+  return r.result as T | undefined
+}
+
+export async function getAll<T>(store: Store) {
+  const r = (await tx(store)).objectStore(store).getAll()
+  await done(r.transaction!)
+  return r.result as T[]
+}
+
+export async function put(store: Store, key: string, value: unknown) {
+  const t = await tx(store, 'readwrite')
+  t.objectStore(store).put(value, key)
+  return done(t)
+}
+
+export async function del(store: Store, keys: string[]) {
+  const t = await tx(store, 'readwrite')
+  keys.forEach((k) => t.objectStore(store).delete(k))
+  return done(t)
+}
+
 export async function putFiles(files: [string, Blob][]) {
   const t = await tx('files', 'readwrite')
-  const s = t.objectStore('files')
-  s.clear()
-  files.forEach(([k, b]) => s.put(b, k))
+  files.forEach(([k, b]) => t.objectStore('files').put(b, k))
   return done(t)
 }
 
@@ -37,21 +59,6 @@ export async function getFiles(keys: string[]) {
   return reqs.map((r) => r.result as Blob | undefined)
 }
 
-export async function getMeta<T>(key: string) {
-  const r = (await tx('meta')).objectStore('meta').get(key)
-  await done(r.transaction!)
-  return r.result as T | undefined
-}
-
-export async function putMeta(key: string, value: unknown) {
-  const t = await tx('meta', 'readwrite')
-  t.objectStore('meta').put(value, key)
-  return done(t)
-}
-
-export async function clearAll() {
-  const t = (await open()).transaction(['files', 'meta'], 'readwrite', { durability: 'strict' })
-  t.objectStore('files').clear()
-  t.objectStore('meta').clear()
-  return done(t)
-}
+export const getMeta = <T>(key: string) => get<T>('meta', key)
+export const putMeta = (key: string, value: unknown) => put('meta', key, value)
+export const clearAll = () => Promise.resolve()

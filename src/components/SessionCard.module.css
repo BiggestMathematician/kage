@@ -11,3 +11,8 @@
 .folder { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
 .meta { color: var(--ink-2); font-size: 13px; }
 .actions { display: flex; gap: 8px; }
+.name { display: flex; align-items: center; gap: 6px; }
+.edit { display: grid; place-items: center; width: 28px; height: 28px; border: 0; background: none; color: var(--ink-3); cursor: pointer; transition: background 0.15s var(--ease), color 0.15s var(--ease); }
+.edit:hover { background: var(--paper-2); color: var(--ink); }
+.input { width: min(360px, 100%); height: 28px; padding: 0; border: 0; border-bottom: 1px solid var(--ink); background: none; font: inherit; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; outline: none; }
+.input::placeholder { color: var(--ink-3); }

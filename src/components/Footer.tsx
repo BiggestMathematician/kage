@@ -8,12 +8,10 @@ const link = (p: Person) => <a key={p.url} href={p.url} target="_blank" rel="nor
 export function Footer({ author, contributors, links }: Props) {
   return (
     <footer className={s.foot}>
-      <div className={s.credits}>
-        <span>Conçu et développé par {link(author)}</span>
-        {contributors.length > 0 && (
-          <span>Contributions : {contributors.flatMap((p, i) => (i ? [', ', link(p)] : [link(p)]))}</span>
-        )}
-      </div>
+      <p>
+        Conçu et développé par {link(author)}
+        {contributors.length > 0 && <> avec l’aide de : {contributors.flatMap((p, i) => (i ? [', ', link(p)] : [link(p)]))}</>}
+      </p>
       <nav className={`cap ${s.links}`}>
         {links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
       </nav>

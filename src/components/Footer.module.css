@@ -9,7 +9,6 @@
   font-size: 13px;
   color: var(--ink-2);
 }
-.credits { display: grid; gap: 4px; }
 .foot a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
 .foot a:hover { border-color: var(--ink); }
 .links { display: flex; gap: 20px; }

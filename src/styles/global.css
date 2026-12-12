@@ -1,6 +1,6 @@
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/jetbrains-mono';
-@import '@fontsource/zen-kaku-gothic-new/700.css';
+@import './kanji.css';
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; }

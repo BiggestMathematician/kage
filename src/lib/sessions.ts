@@ -28,6 +28,7 @@ export type Session = {
 export type Opened = { session: Session; folder: Folder; items: Item[] }
 
 const PREFIX = 'kage:s:'
+const NAME = 'kage:n:'
 const pending = new Map<string, Session>()
 let timer = 0
 
@@ -93,8 +94,17 @@ export async function loadSession(id: string): Promise<Opened | null> {
   return { session, folder, items }
 }
 
+// Le nom vit à part : un onglet qui sauvegarde sa session ne l'écrase pas
+export const sessionName = (id: string) => localStorage.getItem(NAME + id) ?? ''
+
+export function renameSession(id: string, name: string) {
+  if (name.trim()) localStorage.setItem(NAME + id, name.trim())
+  else localStorage.removeItem(NAME + id)
+}
+
 export async function deleteSession(id: string) {
   pending.delete(id)
+  localStorage.removeItem(NAME + id)
   localStorage.removeItem(PREFIX + id)
   localStorage.removeItem(`kage:draft:${id}`)
   await del('sessions', [id]).catch(() => {})

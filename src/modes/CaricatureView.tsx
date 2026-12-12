@@ -6,7 +6,7 @@ export function CaricatureView({ img, amount }: { img: HTMLImageElement; amount:
   const ref = useRef<HTMLCanvasElement>(null)
   const p = useMemo(() => prepare(img), [img])
   useEffect(() => {
-    const id = requestAnimationFrame(() => render(ref.current!, p, amount / 200))
+    const id = requestAnimationFrame(() => render(ref.current!, p, amount / 100))
     return () => cancelAnimationFrame(id)
   }, [p, amount])
   return <Fit w={p.w} h={p.h}>{(size) => <canvas ref={ref} style={size} />}</Fit>

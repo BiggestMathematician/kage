@@ -34,7 +34,9 @@ export function SessionCard({ kicker, title, placeholder, meta, href, onRename, 
             onBlur={(e) => done(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter') e.currentTarget.blur()
-              if (e.key === 'Escape') setEditing(false)
+              if (e.key !== 'Escape') return
+              e.currentTarget.value = title
+              e.currentTarget.blur()
             }}
           />
         ) : (

@@ -87,7 +87,7 @@ export function Home({ mode, onMode, sessions, folders, onFiles, onStart, ask, o
       case 'session':
         return [
           'Supprimer cette session ?',
-          <p>La sélection et les réglages de cette session seront effacés de ce navigateur. Le dossier {label(folder(a.session.folder).name)} reste gardé.</p>,
+          <p>La sélection et les réglages de cette session seront effacés de ce navigateur. Le dossier{folder(a.session.folder).name && ` « ${folder(a.session.folder).name} »`} reste gardé.</p>,
           <>{keep}<Button variant="solid" onClick={() => { close(); onDeleteSession(a.session.id) }}>Supprimer</Button></>,
         ]
       case 'folder': {

@@ -1,4 +1,4 @@
-.root { display: inline-flex; border: 1px solid var(--ink); }
+.root { display: inline-flex; justify-self: start; border: 1px solid var(--ink); }
 .opt {
   height: 32px;
   padding: 0 14px;

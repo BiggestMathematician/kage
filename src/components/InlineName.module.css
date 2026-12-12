@@ -1,0 +1,6 @@
+.name { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edit { flex-shrink: 0; display: grid; place-items: center; width: 28px; height: 28px; border: 0; background: none; color: var(--ink-3); cursor: pointer; transition: background 0.15s var(--ease), color 0.15s var(--ease); }
+.edit:hover { background: var(--paper-2); color: var(--ink); }
+.input { width: min(360px, 100%); height: 28px; padding: 0; border: 0; border-bottom: 1px solid var(--ink); background: none; font: inherit; outline: none; }
+.input::placeholder { color: var(--ink-3); }

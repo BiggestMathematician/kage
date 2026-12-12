@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { Fill, Zone } from './lib/mask'
-import { saveSession, type Opened, type Phase } from './lib/sessions'
+import { saveSession, sessionName, type Opened, type Phase } from './lib/sessions'
 import type { Tool } from './modes/MaskEditor'
-import type { Mode } from './modes/modes'
+import { MODES, type Mode } from './modes/modes'
 import { Prep } from './screens/Prep'
 import { Select } from './screens/Select'
 import { Viewer } from './screens/Viewer'
@@ -21,6 +21,7 @@ export function App({ session: saved, folder, items }: Opened) {
   const [amount, setAmount] = useState(saved.amount)
   const [reveal, setReveal] = useState(saved.reveal)
   const [tool, setTool] = useState<Tool>(saved.tool)
+  const [name, setName] = useState(() => sessionName(saved.id))
   const chosen = items.filter((i) => !off.has(i.id))
   const pos = Math.min(at, Math.max(0, chosen.length - 1))
 
@@ -30,6 +31,18 @@ export function App({ session: saved, folder, items }: Opened) {
       zones, tiles, fill, phase, at, amount, reveal, tool,
     })
   }, [mode, off, broken, zones, tiles, fill, phase, at, amount, reveal, tool])
+
+  // Renommée depuis un autre onglet : le titre suit
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => e.key === `kage:n:${saved.id}` && setName(e.newValue ?? '')
+    addEventListener('storage', onStorage)
+    return () => removeEventListener('storage', onStorage)
+  }, [])
+
+  useEffect(() => {
+    document.title = `${name || folder.name || MODES.find((m) => m.id === mode)!.title} · Kage`
+    return () => void (document.title = 'Kage')
+  }, [name, mode])
 
   const toggle = (ids: string[], on: boolean) =>
     setOff((prev) => {
